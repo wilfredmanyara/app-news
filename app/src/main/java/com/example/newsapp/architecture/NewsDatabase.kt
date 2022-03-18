@@ -1,9 +1,10 @@
-package com.example.newsapp
+package com.example.newsapp.architecture
 
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.example.newsapp.NewsModel
 
 @Database(entities = arrayOf(NewsModel::class), version = 1,  exportSchema = false)
 abstract class NewsDatabase : RoomDatabase() {

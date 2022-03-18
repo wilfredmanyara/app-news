@@ -1,9 +1,12 @@
-package com.example.newsapp
+package com.example.newsapp.architecture
 
-import NewsDataFromJson
+import com.example.newsapp.retrofit.NewsDataFromJson
 import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.example.newsapp.NewsModel
+import com.example.newsapp.retrofit.NewsApi
+import com.example.newsapp.retrofit.RetrofitHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.launch
@@ -51,10 +54,11 @@ class NewsRepository {
     }
 
     // get news from API
-    fun getNewsApiCall(): MutableLiveData<List<NewsModel>> {
+    fun getNewsApiCall(category: String?): MutableLiveData<List<NewsModel>> {
+
 
         val call = RetrofitHelper.getInstance().create(NewsApi::class.java)
-            .getNews("in", "5a3e054de1834138a2fbc4a75ee69053")
+            .getNews("in", category, "5a3e054de1834138a2fbc4a75ee69053") //put your api key here
 
         call.enqueue(object : Callback<NewsDataFromJson> {
             override fun onResponse(

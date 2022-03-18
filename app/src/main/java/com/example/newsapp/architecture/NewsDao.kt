@@ -1,7 +1,8 @@
-package com.example.newsapp
+package com.example.newsapp.architecture
 
 import androidx.lifecycle.LiveData
 import androidx.room.*
+import com.example.newsapp.NewsModel
 
 
 @Dao

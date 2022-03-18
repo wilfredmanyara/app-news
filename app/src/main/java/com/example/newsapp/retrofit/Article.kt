@@ -1,3 +1,5 @@
+package com.example.newsapp.retrofit
+
 data class Article(
     val author: String,
     val description: String,

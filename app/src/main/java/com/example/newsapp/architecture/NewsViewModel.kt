@@ -1,8 +1,8 @@
-package com.example.newsapp
+package com.example.newsapp.architecture
 
 import android.content.Context
-import android.util.Log
 import androidx.lifecycle.*
+import com.example.newsapp.NewsModel
 
 
 class NewsViewModel() : ViewModel() {
@@ -11,9 +11,9 @@ class NewsViewModel() : ViewModel() {
 
 
     //get news from API
-    fun getNews() : MutableLiveData<List<NewsModel>>?{
+    fun getNews(category: String?) : MutableLiveData<List<NewsModel>>?{
 
-        NewsLiveData = NewsRepository().getNewsApiCall()
+        NewsLiveData = category?.let { NewsRepository().getNewsApiCall(it) }
 
         return NewsLiveData
     }
